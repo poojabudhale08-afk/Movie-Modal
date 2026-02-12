@@ -1,0 +1,177 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+
+:root{
+    --primary-color:#e50914;
+    --primary-hover-color: #c11119;
+    --sec-color: #212529;
+    --color-white: #fff
+}
+
+body{
+    position: relative;
+    min-height: 100vh;
+}
+body::after{
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    background-image: url(../images/Netflix-all-movies-and-series-featured-image.jpg);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+     background-image: linear-gradient(
+        360deg,
+        rgba(0, 0, 0, 0.85)3%,
+        rgba(0, 0, 0, 0.8465)11.08%,
+        rgba(0, 0, 0, 0.8361)19.17%,
+        rgba(0, 0, 0, 0.8187)27.25%,
+        rgba(0, 0, 0, 0.7944)35.33%,
+        rgba(0, 0, 0, 0.7632)43.42%,
+        rgba(0, 0, 0, 0.725)51.5%,
+        rgba(0, 0, 0, 0.6868)59.58%,
+        rgba(0, 0, 0, 0.6556)67.67%,
+        rgba(0, 0, 0, 0.6313)75.75%,
+        rgba(0, 0, 0, 0.6139)83.83%,
+        rgba(0, 0, 0, 0.6035)91.92%,
+        rgba(0, 0, 0, 0.6)100%
+    ), url(../images/Netflix-all-movies-and-series-featured-image.jpg);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #fff;
+    z-index: -1;
+    filter: blur(1px);
+
+}
+.logo{
+    width: 150px;
+    display: inline-block;
+
+}
+
+.logo img{
+    width: 100%;
+}
+
+.nfx-pri-btn{
+    background-color: var(--primary-color);
+    color: var(--color-white)!important;
+}
+
+.nfx-sec-btn{
+    background-color: var(--sec-color);
+    color: var(--color-white)!important;
+}
+/* .nfx-pri-btn:hover
+.nfx-pri-btn:focus
+.nfx-pri-btn:active{
+    background-color: var(--primary-hover-color);
+    color: var(--color-white);
+} */
+
+.nfx-pri-btn:is(:hover, :focus, :active){
+    background-color: var(--primary-hover-color);
+    color: var(--color-white);
+}
+
+.moviecard {
+    background-color: rgba(0, 0, 0, 0.7);
+    overflow: hidden;
+}
+
+.moviecard h2 {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    height: 40px;
+    
+}
+
+.moviecard figure {
+    margin: 0;
+    height: 250px;
+    position: relative;
+}
+
+.moviecard figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.moviecard figure figcaption {
+    position: absolute;
+    left: 0;
+    top: 30%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    height: 70%;
+    padding: 20px;
+    transform: translateY(100%);
+    opacity: 0;
+    transition: all .4s ease-in-out;
+    overflow-y: auto;
+}
+
+.moviecard:is(:hover, :focus, :active) figcaption{
+    opacity: 1;
+    transform: translateY(0%);
+}
+.backdrop{
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: none; /* hidden by default */
+    z-index: 10;
+}
+
+.backdrop.active{
+    display: block; /* show when active */
+     animation: fadein .4s ease-in-out;
+}
+
+
+.movieModal{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* perfect center */
+    width: 60%;
+    display: none; /* hidden by default */
+    z-index: 20;   /* above backdrop */
+}
+
+.movieModal.active{
+    display: block;
+    animation: slideDown .4s ease-in-out;
+}
+
+.closebtn{
+    cursor: pointer;
+}
+@keyframes slideDown {
+    from{
+       transform: translate(-50%, -60%);
+    }
+    to{
+       transform: translate(-50%, -50%); opacity: 1;
+    }
+}
+
+@keyframes fadein {
+    from{
+       opacity: 0;
+    }to{
+       opacity: 1;
+    }
+    
+} 
